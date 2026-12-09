@@ -1,4 +1,4 @@
-﻿<Window
+<Window
     x:Class="Businfo.AddEdit.AddEditBus"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -131,6 +131,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
@@ -157,9 +158,77 @@
             </StackPanel>
         </DockPanel>
 
-        <!--  Form Fields Card  -->
+        <!-- Smart Paste Import Panel (separate from the existing Excel import) -->
         <Border
             Grid.Row="1"
+            Margin="0,0,0,16"
+            Padding="14"
+            Background="#EFF6FF"
+            BorderBrush="#BFDBFE"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="#1E3A8A"
+                        Text="Smart Paste Import" />
+                    <TextBlock
+                        Margin="0,3,0,8"
+                        FontSize="12"
+                        Foreground="#475569"
+                        Text="Bus details page se copied poora data yahan paste karein. Import se pehle data verify hoga." />
+                    <TextBox
+                        x:Name="txtSmartPaste"
+                        MinHeight="78"
+                        MaxHeight="130"
+                        AcceptsReturn="True"
+                        AcceptsTab="True"
+                        FontSize="12"
+                        Padding="9"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalContentAlignment="Top"
+                        BorderBrush="#CBD5E1"
+                        BorderThickness="1"
+                        Background="#FFFFFF"
+                        Foreground="#0F172A"
+                        ToolTip="Paste General Info, Bus Stations aur Bus Types ka copied data yahan." />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="12,26,0,0"
+                    VerticalAlignment="Top">
+                    <Button
+                        Width="142"
+                        Height="38"
+                        Margin="0,0,0,8"
+                        Click="Button_Click_SmartPasteImport"
+                        Content="Import &amp; Verify"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand" />
+                    <Button
+                        Width="142"
+                        Height="34"
+                        Click="Button_Click_ClearSmartPaste"
+                        Content="Clear Paste"
+                        Style="{StaticResource SecondaryNeutralButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  Form Fields Card  -->
+        <Border
+            Grid.Row="2"
             Margin="0,0,0,16"
             Background="#FFFFFF"
             BorderBrush="#E2E8F0"
@@ -244,7 +313,7 @@
 
         <!--  Stops DataGrid Container Card  -->
         <Border
-            Grid.Row="2"
+            Grid.Row="3"
             Background="#FFFFFF"
             BorderBrush="#E2E8F0"
             BorderThickness="1"
@@ -356,7 +425,7 @@
 
         <!--  Bottom Action Buttons Footer  -->
         <DockPanel
-            Grid.Row="3"
+            Grid.Row="4"
             Margin="0,18,0,0"
             LastChildFill="False">
             <!--  Left Actions  -->
