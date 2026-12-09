@@ -1,6 +1,8 @@
-﻿using Businfo.Helper;
+using Businfo.Helper;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Controls;
@@ -121,25 +123,63 @@ namespace Businfo.AddEdit
         }
     }
 
-    public class StopData
+    public class StopData : INotifyPropertyChanged
     {
+        private string station = string.Empty;
+        private string arrival = string.Empty;
+        private string departure = string.Empty;
+        private string distance = string.Empty;
+        private string day = string.Empty;
+        private string guid = string.Empty;
+
         [JsonPropertyName("Station")]
-        public string Station { get; set; }
+        public string Station
+        {
+            get => station;
+            set { station = value; OnPropertyChanged(); }
+        }
 
         [JsonPropertyName("Arrival")]
-        public string Arrival { get; set; }
+        public string Arrival
+        {
+            get => arrival;
+            set { arrival = value; OnPropertyChanged(); }
+        }
 
         [JsonPropertyName("Departure")]
-        public string Departure { get; set; }
+        public string Departure
+        {
+            get => departure;
+            set { departure = value; OnPropertyChanged(); }
+        }
 
         [JsonPropertyName("Distance")]
-        public string Distance { get; set; }
+        public string Distance
+        {
+            get => distance;
+            set { distance = value; OnPropertyChanged(); }
+        }
 
         [JsonPropertyName("Day")]
-        public string Day { get; set; }
+        public string Day
+        {
+            get => day;
+            set { day = value; OnPropertyChanged(); }
+        }
 
         [JsonPropertyName("GUID")]
-        public string GUID { get; set; }
+        public string GUID
+        {
+            get => guid;
+            set { guid = value; OnPropertyChanged(); }
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
 
         public StopData Clone()
         {
