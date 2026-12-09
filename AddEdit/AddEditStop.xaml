@@ -1,42 +1,40 @@
-﻿<Window
-    x:Class="Businfo.AddEdit.AddEditStop"
+<Window
+    x:Class="Businfo.AddEdit.AddEditBus"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Add / Edit Stop"
-    AllowsTransparency="True"
-    Background="Transparent"
-    ResizeMode="NoResize"
-    SizeToContent="WidthAndHeight"
+    Title="Add / Edit Bus | RSRTC Admin Panel"
+    Width="1000"
+    Height="740"
+    Background="#F8FAFC"
+    ResizeMode="CanResize"
     SnapsToDevicePixels="True"
     UseLayoutRounding="True"
     WindowStartupLocation="CenterScreen"
-    WindowStyle="None">
+    WindowState="Maximized">
 
     <Window.Resources>
-        <!--  Form Field Label  -->
-        <Style x:Key="FieldLabel" TargetType="TextBlock">
+        <Style x:Key="FormLabelStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="#475569" />
-            <Setter Property="Margin" Value="0,0,0,5" />
+            <Setter Property="Margin" Value="0,0,0,6" />
         </Style>
 
-        <!--  Secondary Neutral Action Button (Close)  -->
-        <Style x:Key="ModalSecondaryButtonStyle" TargetType="Button">
+        <Style x:Key="SecondaryNeutralButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#F1F5F9" />
-            <Setter Property="Foreground" Value="#475569" />
+            <Setter Property="Foreground" Value="#334155" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="18,0" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="BorderBrush" Value="#CBD5E1" />
+            <Setter Property="BorderBrush" Value="#E2E8F0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border
-                            x:Name="border"
+                            x:Name="btnBorder"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -46,11 +44,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E2E8F0" />
-                                <Setter Property="Foreground" Value="#0F172A" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#E2E8F0" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#CBD5E1" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#CBD5E1" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -58,14 +55,13 @@
             </Setter>
         </Style>
 
-        <!--  Danger Outlined Button (Reset)  -->
         <Style x:Key="DangerOutlinedButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#FEF2F2" />
             <Setter Property="Foreground" Value="#DC2626" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="18,0" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="BorderBrush" Value="#FECACA" />
             <Setter Property="Cursor" Value="Hand" />
@@ -73,7 +69,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border
-                            x:Name="border"
+                            x:Name="btnBorder"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -83,10 +79,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#FEE2E2" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#FEE2E2" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#FECACA" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#FECACA" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -94,21 +90,20 @@
             </Setter>
         </Style>
 
-        <!--  Primary Action Button (Add / Save Stop)  -->
-        <Style x:Key="ModalPrimaryButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#2563EB" />
+        <Style x:Key="SuccessButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#16A34A" />
             <Setter Property="Foreground" Value="#FFFFFF" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Height" Value="36" />
-            <Setter Property="Padding" Value="18,0" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="Padding" Value="20,0" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border
-                            x:Name="border"
+                            x:Name="btnBorder"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             CornerRadius="8">
@@ -116,10 +111,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1D4ED8" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#15803D" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1E40AF" />
+                                <Setter TargetName="btnBorder" Property="Background" Value="#166534" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -128,120 +123,323 @@
         </Style>
     </Window.Resources>
 
-    <!--  Outer Dialog Card with DropShadow  -->
-    <Border
-        Margin="16"
-        Padding="24"
-        Background="#FFFFFF"
-        BorderBrush="#E2E8F0"
-        BorderThickness="1"
-        CornerRadius="12">
-        <Border.Effect>
-            <DropShadowEffect
-                BlurRadius="20"
-                Direction="270"
-                Opacity="0.10"
-                ShadowDepth="4"
-                Color="#0F172A" />
-        </Border.Effect>
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <StackPanel Width="420" Orientation="Vertical">
-            <!--  Dialog Header  -->
-            <StackPanel Margin="0,0,0,16">
+        <!--  Top Header Panel  -->
+        <DockPanel
+            Grid.Row="0"
+            Margin="0,0,0,16"
+            LastChildFill="False">
+            <StackPanel
+                VerticalAlignment="Center"
+                DockPanel.Dock="Left"
+                Orientation="Vertical">
                 <TextBlock
-                    FontSize="18"
+                    FontSize="22"
                     FontWeight="Bold"
                     Foreground="#0F172A"
-                    Text="Route Stop Configuration" />
+                    Text="Add / Edit Bus Details" />
                 <TextBlock
                     Margin="0,3,0,0"
-                    FontSize="12"
+                    FontSize="13"
                     Foreground="#64748B"
-                    Text="Set station arrival, departure times, distance, and running day." />
+                    Text="Configure bus attributes, operators, and route schedule stops directly in the table" />
             </StackPanel>
+        </DockPanel>
 
-            <!--  Station Dropdown  -->
-            <StackPanel Margin="0,0,0,12">
-                <TextBlock Style="{StaticResource FieldLabel}" Text="Station Name" />
-                <ComboBox
-                    x:Name="cmbStation"
-                    Height="36"
-                    HorizontalAlignment="Stretch"
-                    Style="{StaticResource SearchableVirtualizedComboBox}" />
-            </StackPanel>
-
-            <!--  Arrival & Departure Time (Side-by-Side)  -->
-            <Grid Margin="0,0,0,12">
+        <!-- Smart Paste Import Panel -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,16"
+            Padding="14"
+            Background="#EFF6FF"
+            BorderBrush="#BFDBFE"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="14" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-
                 <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource FieldLabel}" Text="Arrival Time" />
+                    <TextBlock
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="#1E3A8A"
+                        Text="Smart Paste Import" />
+                    <TextBlock
+                        Margin="0,3,0,8"
+                        FontSize="12"
+                        Foreground="#475569"
+                        Text="Bus details page se copied poora data yahan paste karein. Import se pehle data verify hoga." />
                     <TextBox
-                        x:Name="txtArrival"
-                        Height="36"
-                        Style="{StaticResource ModernSearchBox}" />
+                        x:Name="txtSmartPaste"
+                        MinHeight="78"
+                        MaxHeight="130"
+                        AcceptsReturn="True"
+                        AcceptsTab="True"
+                        FontSize="12"
+                        Padding="9"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalContentAlignment="Top"
+                        BorderBrush="#CBD5E1"
+                        BorderThickness="1"
+                        Background="#FFFFFF"
+                        Foreground="#0F172A"
+                        ToolTip="Paste General Info, Bus Stations aur Bus Types ka copied data yahan." />
                 </StackPanel>
-
-                <StackPanel Grid.Column="2">
-                    <TextBlock Style="{StaticResource FieldLabel}" Text="Departure Time" />
-                    <TextBox
-                        x:Name="txtDeparture"
-                        Height="36"
-                        Style="{StaticResource ModernSearchBox}" />
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="12,26,0,0"
+                    VerticalAlignment="Top">
+                    <Button
+                        Width="142"
+                        Height="38"
+                        Margin="0,0,0,8"
+                        Click="Button_Click_SmartPasteImport"
+                        Content="Import &amp; Verify"
+                        Background="#2563EB"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand" />
+                    <Button
+                        Width="142"
+                        Height="34"
+                        Click="Button_Click_ClearSmartPaste"
+                        Content="Clear Paste"
+                        Style="{StaticResource SecondaryNeutralButtonStyle}" />
                 </StackPanel>
             </Grid>
+        </Border>
 
-            <!--  Distance & Day (Side-by-Side)  -->
-            <Grid Margin="0,0,0,20">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="14" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+        <!--  Form Fields Card  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,0,0,16"
+            Background="#FFFFFF"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Border.Effect>
+                <DropShadowEffect
+                    BlurRadius="16"
+                    Direction="270"
+                    Opacity="0.04"
+                    ShadowDepth="2"
+                    Color="#0F172A" />
+            </Border.Effect>
 
-                <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource FieldLabel}" Text="Distance (km)" />
-                    <TextBox
-                        x:Name="txtDistance"
-                        Height="36"
-                        Style="{StaticResource ModernSearchBox}" />
-                </StackPanel>
+            <StackPanel Margin="20,16" Orientation="Vertical">
+                <WrapPanel Margin="0,0,0,14" HorizontalAlignment="Stretch">
+                    <StackPanel Width="205" Margin="0,0,16,10">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="Line" />
+                        <ComboBox
+                            x:Name="combo_line"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}">
+                            <ComboBoxItem Content="Roadways" />
+                            <ComboBoxItem Content="Private" />
+                        </ComboBox>
+                    </StackPanel>
 
-                <StackPanel Grid.Column="2">
-                    <TextBlock Style="{StaticResource FieldLabel}" Text="Running Day" />
-                    <TextBox
-                        x:Name="txtDay"
-                        Height="36"
-                        Style="{StaticResource ModernSearchBox}" />
-                </StackPanel>
-            </Grid>
+                    <StackPanel Width="205" Margin="0,0,16,10">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="From Station" />
+                        <ComboBox
+                            x:Name="combo_From"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}" />
+                    </StackPanel>
 
-            <!--  Action Buttons Footer  -->
-            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <StackPanel Width="205" Margin="0,0,16,10">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="To Destination" />
+                        <ComboBox
+                            x:Name="combo_To"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}" />
+                    </StackPanel>
+
+                    <StackPanel Width="240" Margin="0,0,0,10">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="Route Summary" />
+                        <TextBox
+                            x:Name="route"
+                            Height="36"
+                            Style="{StaticResource ModernSearchBox}" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <WrapPanel HorizontalAlignment="Stretch">
+                    <StackPanel Width="205" Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="Assigned Vendor" />
+                        <ComboBox
+                            x:Name="combo_Vendor"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}" />
+                    </StackPanel>
+
+                    <StackPanel Width="205" Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="Bus Type" />
+                        <ComboBox
+                            x:Name="combo_BusType"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}" />
+                    </StackPanel>
+
+                    <StackPanel Width="205" Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="Operational Depot" />
+                        <ComboBox
+                            x:Name="combo_Depot"
+                            Height="36"
+                            Style="{StaticResource SearchableVirtualizedComboBox}" />
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!--  Inline Editable Stops DataGrid Container Card  -->
+        <Border
+            Grid.Row="3"
+            Background="#FFFFFF"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Border.Effect>
+                <DropShadowEffect
+                    BlurRadius="16"
+                    Direction="270"
+                    Opacity="0.04"
+                    ShadowDepth="2"
+                    Color="#0F172A" />
+            </Border.Effect>
+
+            <DataGrid
+                x:Name="StopsDataGrid"
+                AllowDrop="True"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                CanUserDeleteRows="False"
+                IsReadOnly="False"
+                Drop="StopsDataGrid_Drop"
+                MouseMove="StopsDataGrid_MouseMove"
+                PreviewMouseLeftButtonDown="StopsDataGrid_PreviewMouseLeftButtonDown"
+                RowHeaderWidth="0"
+                SelectionMode="Single"
+                SelectionUnit="FullRow"
+                SnapsToDevicePixels="True"
+                Style="{StaticResource ModernDataGridStyle}">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="1.6*"
+                        Binding="{Binding Station, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Station" />
+
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Arrival, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Arrival" />
+
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Departure, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Departure" />
+
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Distance, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Distance (km)" />
+
+                    <DataGridTextColumn
+                        Width="95"
+                        Binding="{Binding Day, UpdateSourceTrigger=PropertyChanged}"
+                        Header="Day" />
+
+                    <DataGridTemplateColumn Width="110" Header="Actions">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal">
+
+                                    <!--  Insert Stop Below (Between 2 Stops)  -->
+                                    <Button
+                                        Background="#DCFCE7"
+                                        Click="Button_Click_4"
+                                        Style="{StaticResource ModernGridActionButton}"
+                                        ToolTip="Insert Stop Below">
+                                        <TextBlock
+                                            FontFamily="Segoe MDL2 Assets"
+                                            FontSize="12"
+                                            Foreground="#166534"
+                                            Text="&#xE710;" />
+                                    </Button>
+
+                                    <!--  Delete Row  -->
+                                    <Button
+                                        Background="#FEE2E2"
+                                        Click="Button_Click_3"
+                                        Style="{StaticResource ModernGridActionButton}"
+                                        ToolTip="Delete Row">
+                                        <TextBlock
+                                            FontFamily="Segoe MDL2 Assets"
+                                            FontSize="12"
+                                            Foreground="#991B1B"
+                                            Text="&#xE74D;" />
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!--  Bottom Action Buttons Footer  -->
+        <DockPanel
+            Grid.Row="4"
+            Margin="0,18,0,0"
+            LastChildFill="False">
+            <StackPanel
+                VerticalAlignment="Center"
+                DockPanel.Dock="Left"
+                Orientation="Horizontal">
                 <Button
-                    x:Name="btnCloseStop"
-                    Margin="0,0,8,0"
+                    Click="Button_Click_AddStop"
+                    Content="+ Add Stop"
+                    Style="{StaticResource ModernPrimaryButtonStyle}" />
+            </StackPanel>
+
+            <StackPanel
+                VerticalAlignment="Center"
+                DockPanel.Dock="Right"
+                Orientation="Horizontal">
+                <Button
+                    Margin="0,0,10,0"
                     Click="Button_Click"
-                    Content="Close"
-                    Style="{StaticResource ModalSecondaryButtonStyle}" />
+                    Content="Reverse Route"
+                    Style="{StaticResource SecondaryNeutralButtonStyle}" />
 
                 <Button
-                    x:Name="btnResetStop"
-                    Margin="0,0,8,0"
-                    Click="btnResetStop_Click"
+                    Margin="0,0,10,0"
+                    Click="Button_Click_1"
                     Content="Reset"
                     Style="{StaticResource DangerOutlinedButtonStyle}" />
 
                 <Button
-                    x:Name="btnAddStop"
-                    Click="btnAddStop_Click"
-                    Content="Add Stop"
-                    Style="{StaticResource ModalPrimaryButtonStyle}" />
+                    Click="Button_Click_SaveBus"
+                    Content="Save Bus"
+                    Style="{StaticResource SuccessButtonStyle}" />
             </StackPanel>
-        </StackPanel>
-    </Border>
+        </DockPanel>
+    </Grid>
 </Window>
