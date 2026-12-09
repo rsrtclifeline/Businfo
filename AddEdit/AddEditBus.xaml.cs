@@ -55,13 +55,24 @@ namespace Businfo.AddEdit
     {
         public ObservableCollection<BusStopRow> BusStops { get; } = new();
         public ObservableCollection<string> Stations { get; } = new();
+        private readonly object? _editingBus;
 
         public AddEditBus()
         {
             InitializeComponent();
             DataContext = this;
+            InitializeDefaultStops();
+        }
 
-            // Shuru mein 3 rows taaki screenshot jaisa clean look aaye
+        // 1 argument constructor taaki Manage Bus aur AddEditCity mein error na aaye
+        public AddEditBus(object? busItem) : this()
+        {
+            _editingBus = busItem;
+        }
+
+        private void InitializeDefaultStops()
+        {
+            BusStops.Clear();
             BusStops.Add(new BusStopRow { DistanceKm = 0, Day = "Day 1" });
             BusStops.Add(new BusStopRow { DistanceKm = 0, Day = "Day 1" });
             BusStops.Add(new BusStopRow { DistanceKm = 0, Day = "Day 1" });
@@ -144,7 +155,6 @@ namespace Businfo.AddEdit
             if (BusStops.Count > 0)
                 BusStops[0].DistanceKm = 0;
 
-            // From aur To cities bhi swap kar dein
             string tempFrom = FromCityCombo.Text;
             FromCityCombo.Text = ToCityCombo.Text;
             ToCityCombo.Text = tempFrom;
